@@ -9,32 +9,43 @@
         /* DESIGN SYSTEM */
         :root {
             --color-white: rgba(255, 255, 255, 1);
-            --color-background: #F8FAFC;
+            --color-background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             --color-surface: #FFFFFF;
             --color-text: #2C3E50;
             --color-text-secondary: #7F8C8D;
             --color-primary: #1E3A5F;
             --color-primary-hover: #2C5282;
+            --color-secondary: #3498DB;
+            --color-accent: #E67E22;
             --color-success: #27AE60;
             --color-danger: #E74C3C;
             --color-warning: #F39C12;
             --color-border: #E1E8ED;
+            --color-pharmacy: #006B47;
+            --color-pharmacy-light: #00A865;
             --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             --font-size-base: 14px;
             --font-size-lg: 16px;
             --font-size-xl: 18px;
             --font-size-2xl: 20px;
             --font-size-3xl: 24px;
+            --font-size-4xl: 32px;
+            --space-4: 4px;
             --space-8: 8px;
             --space-12: 12px;
             --space-16: 16px;
             --space-20: 20px;
             --space-24: 24px;
             --space-32: 32px;
+            --space-40: 40px;
+            --radius-sm: 6px;
             --radius-base: 8px;
             --radius-lg: 12px;
-            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
-            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --radius-xl: 16px;
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 25px rgba(0, 0, 0, 0.15);
+            --shadow-premium: 0 12px 40px rgba(0, 0, 0, 0.18);
         }
         
         * { box-sizing: border-box; }
@@ -46,6 +57,7 @@
             background: var(--color-background);
             color: var(--color-text);
             line-height: 1.6;
+            min-height: 100vh;
         }
         
         .container {
@@ -57,9 +69,10 @@
         .page {
             display: none;
             background: var(--color-surface);
-            border-radius: var(--radius-lg);
-            padding: var(--space-32);
-            box-shadow: var(--shadow-md);
+            border-radius: var(--radius-xl);
+            padding: var(--space-40);
+            box-shadow: var(--shadow-premium);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
         
         .page.active {
@@ -68,11 +81,37 @@
         
         .header {
             text-align: center;
-            background: linear-gradient(135deg, var(--color-primary), #2C5282);
+            background: linear-gradient(135deg, var(--color-pharmacy), var(--color-pharmacy-light));
             color: white;
-            padding: var(--space-32);
-            border-radius: var(--radius-lg);
+            padding: var(--space-40);
+            border-radius: var(--radius-xl);
             margin-bottom: var(--space-32);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+            pointer-events: none;
+        }
+        
+        .logo {
+            font-size: var(--font-size-4xl);
+            font-weight: 800;
+            margin-bottom: var(--space-8);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .logo::before {
+            content: '⚕️';
+            margin-right: var(--space-8);
         }
         
         .header h1 {
@@ -290,12 +329,89 @@
             pointer-events: none;
         }
         
+        /* Estilos adicionais para seções do questionário */
+        .secao-questionario {
+            background: linear-gradient(135deg, #f8f9fa, #ffffff);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-24);
+            margin-bottom: var(--space-24);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-8);
+            margin-top: var(--space-8);
+        }
+        
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            padding: var(--space-8) var(--space-12);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+        }
+        
+        .radio-group label:hover {
+            background: #f8f9fa;
+            border-color: var(--color-primary);
+        }
+        
+        .radio-group input[type="radio"]:checked + * {
+            background: var(--color-primary);
+            color: white;
+        }
+        
+        .radio-group input[type="radio"] {
+            margin-right: var(--space-8);
+        }
+        
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            padding: var(--space-8);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: white;
+        }
+        
+        .checkbox-group label:hover {
+            background: #f0f8ff;
+            border-color: var(--color-secondary);
+        }
+        
+        .checkbox-group input[type="checkbox"] {
+            margin-right: var(--space-8);
+        }
+        
+        .checkbox-group input[type="checkbox"]:checked + span {
+            font-weight: 600;
+            color: var(--color-secondary);
+        }
+        
+        /* Responsividade */
         @media (max-width: 768px) {
             .container { padding: var(--space-16); }
             .navigation-buttons { flex-direction: column; }
-            .scale-options { grid-template-columns: repeat(2, 1fr); }
+            .scale-options { grid-template-columns: repeat(2, 1fr) !important; }
             .documents-grid { grid-template-columns: 1fr; }
             .prof-fields { grid-template-columns: 1fr; }
+            .radio-group { gap: var(--space-4); }
+            .checkbox-group { grid-template-columns: 1fr !important; }
+            .secao-questionario { padding: var(--space-16); margin-bottom: var(--space-16); }
+        }
+        
+        @media (max-width: 480px) {
+            .header { padding: var(--space-24); }
+            .logo { font-size: var(--font-size-3xl); }
+            .page { padding: var(--space-16); }
         }
     </style>
 </head>
@@ -304,52 +420,79 @@
     <div id="welcome-page" class="page active">
         <div class="container">
             <div class="header">
-                <h1>FARMÁCIA DA LIGA</h1>
-                <h2>Liga das A.S.M. de Vila Nova de Gaia</h2>
+                <div class="logo">FARMÁCIA DA LIGA</div>
+                <h2 style="margin: 0; font-size: var(--font-size-lg); font-weight: 400; opacity: 0.95;">Liga das A.S.M. de Vila Nova de Gaia</h2>
+                <p style="margin-top: var(--space-8); font-size: var(--font-size-base); opacity: 0.9;">Cuidados Especializados em Saúde Feminina</p>
             </div>
             
             <div style="text-align: center;">
-                <h2>Consulta de Menopausa - Aconselhamento Personalizado</h2>
+                <h2 style="color: var(--color-pharmacy); font-size: var(--font-size-3xl); margin-bottom: var(--space-24);">Consulta de Menopausa<br><span style="font-size: var(--font-size-xl); color: var(--color-text-secondary);">Aconselhamento Farmacêutico Personalizado</span></h2>
                 
-                <p style="font-size: var(--font-size-lg); margin: var(--space-32) 0;">Esta ferramenta foi desenvolvida para ajudar a identificar os seus sintomas relacionados com a menopausa e fornecer recomendações personalizadas de suplementação.</p>
-                
-                <div style="background: #fdf2f2; border: 2px solid var(--color-danger); border-radius: var(--radius-lg); padding: var(--space-24); margin: var(--space-32) 0; text-align: left;">
-                    <h3 style="color: var(--color-danger); margin-bottom: var(--space-12);">⚠️ Aviso Importante</h3>
-                    <p style="margin: 0;">Esta ferramenta fornece aconselhamento nutricional que pode precisar de avaliação médica em casos mais sérios. Consulte sempre um profissional de saúde antes de iniciar qualquer suplementação.</p>
+                <div style="background: linear-gradient(135deg, #e8f5e8, #f0f8f0); padding: var(--space-32); border-radius: var(--radius-lg); margin: var(--space-32) 0; border-left: 4px solid var(--color-pharmacy);">
+                    <p style="font-size: var(--font-size-lg); margin: 0; color: var(--color-text);">Esta ferramenta foi desenvolvida para ajudar a identificar os seus sintomas relacionados com a menopausa e fornecer recomendações personalizadas e protocolos de suplementação baseados em evidência científica.</p>
                 </div>
                 
-                <button class="btn btn--lg" onclick="irPara('identificacao')">Iniciar Consulta</button>
+                <div style="background: linear-gradient(135deg, #fdf2f2, #fef7f7); border: 2px solid var(--color-danger); border-radius: var(--radius-lg); padding: var(--space-24); margin: var(--space-32) 0; text-align: left;">
+                    <h3 style="color: var(--color-danger); margin-bottom: var(--space-12); display: flex; align-items: center;">⚠️ Aviso Importante</h3>
+                    <p style="margin: 0; font-size: var(--font-size-base);">Esta ferramenta fornece aconselhamento farmacêutico e nutricional que pode precisar de avaliação médica em casos mais sérios. Consulte sempre um profissional de saúde qualificado antes de iniciar qualquer terapêutica ou suplementação.</p>
+                </div>
+                
+                <button class="btn btn--lg btn--premium" onclick="irPara('identificacao')" style="background: linear-gradient(135deg, var(--color-pharmacy), var(--color-pharmacy-light)); padding: var(--space-20) var(--space-40); font-size: var(--font-size-xl); font-weight: 600; box-shadow: var(--shadow-lg); transform: translateY(0); transition: all 0.3s ease;">🚀 Iniciar Consulta Personalizada</button>
             </div>
         </div>
     </div>
     
-    <!-- PÁGINA 2: IDENTIFICAÇÃO -->
+    <!-- PÁGINA 2: IDENTIFICAÇÃO DO UTENTE -->
     <div id="identificacao-page" class="page">
         <div class="container">
             <div class="progress-bar">
                 <div class="progress" style="width: 20%;"></div>
             </div>
             
-            <h2>Identificação do Utente</h2>
+            <h2 style="color: var(--color-pharmacy); margin-bottom: var(--space-24);">📋 Identificação do Utente</h2>
             
-            <div class="form-group">
-                <label class="form-label" for="nome">Nome Completo *</label>
-                <input type="text" id="nome" class="form-control" required>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-20);">
+                <div class="form-group">
+                    <label class="form-label" for="nome">👤 Nome Completo *</label>
+                    <input type="text" id="nome" class="form-control" required placeholder="Ex: Maria Silva">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="data-nascimento">📅 Data de Nascimento</label>
+                    <input type="date" id="data-nascimento" class="form-control">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="idade">🎂 Idade *</label>
+                    <input type="number" id="idade" class="form-control" min="35" max="80" required placeholder="Ex: 52">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="telefone">📱 Telefone</label>
+                    <input type="tel" id="telefone" class="form-control" placeholder="Ex: 912 345 678">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="email">📧 Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="Ex: maria@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="nif">🏛️ NIF</label>
+                    <input type="text" id="nif" class="form-control" placeholder="Ex: 123456789">
+                </div>
             </div>
             
             <div class="form-group">
-                <label class="form-label" for="idade">Idade *</label>
-                <input type="number" id="idade" class="form-control" min="35" max="80" required>
+                <label class="form-label" for="morada">🏠 Morada Completa</label>
+                <input type="text" id="morada" class="form-control" placeholder="Ex: Rua das Flores, 123, 4400-000 Vila Nova de Gaia">
             </div>
             
-            <div class="form-group">
-                <label class="form-label" for="telefone">Telefone</label>
-                <input type="tel" id="telefone" class="form-control">
-            </div>
-            
-            <div class="form-group">
-                <label class="form-label" for="email">Email</label>
-                <input type="email" id="email" class="form-control">
+            <div class="form-group" style="background: #f8f9fa; padding: var(--space-16); border-radius: var(--radius-base); border: 1px solid var(--color-border);">
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                    <input type="checkbox" id="rgpd-consent" required style="margin-right: var(--space-8);">
+                    <span>🛡️ Aceito que os meus dados pessoais sejam tratados para fins de aconselhamento farmacêutico, conforme a política de privacidade (RGPD). *</span>
+                </label>
             </div>
             
             <div class="navigation-buttons">
@@ -359,18 +502,176 @@
         </div>
     </div>
     
-    <!-- PÁGINA 3: QUESTIONÁRIO -->
+    <!-- PÁGINA 3: QUESTIONÁRIO COMPLETO - 7 SEÇÕES -->
     <div id="questionario-page" class="page">
         <div class="container">
             <div class="progress-bar">
                 <div class="progress" id="barra-progresso" style="width: 50%;"></div>
             </div>
             
-            <h2>Avaliação de Sintomas</h2>
-            <p>Classifique a intensidade de cada sintoma nos últimos meses:</p>
+            <h2 style="color: var(--color-pharmacy);">📋 Questionário de Avaliação Completo</h2>
+            <p style="font-size: var(--font-size-lg); margin-bottom: var(--space-32); color: var(--color-text-secondary);">Complete todas as seções para uma avaliação personalizada e recomendações precisas.</p>
             
-            <div id="sintomas-container">
-                <!-- Sintomas serão gerados via JavaScript -->
+            <!-- SEÇÃO 1: DADOS INICIAIS -->
+            <div class="secao-questionario" id="secao-1">
+                <h3 style="color: var(--color-pharmacy); border-bottom: 2px solid var(--color-pharmacy); padding-bottom: var(--space-8);">📊 Seção 1: Dados Iniciais sobre Menopausa</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">1.1 Já teve diagnóstico médico de menopausa?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="diagnostico" value="sim"> ✅ Sim</label>
+                        <label><input type="radio" name="diagnostico" value="nao"> ❌ Não</label>
+                        <label><input type="radio" name="diagnostico" value="nao_certeza"> 🤔 Não tenho certeza</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">1.2 Ainda tem menstruação?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="menstruacao" value="regular"> 🔄 Regular (todos os meses)</label>
+                        <label><input type="radio" name="menstruacao" value="irregular"> ⚡ Irregular</label>
+                        <label><input type="radio" name="menstruacao" value="mais_12_meses"> ⏰ Há mais de 12 meses que não tenho</label>
+                        <label><input type="radio" name="menstruacao" value="menos_12_meses"> 📅 Há menos de 12 meses que não tenho</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">1.3 Já fez algum exame hormonal relacionado com a menopausa?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="exame_hormonal" value="sim" onchange="toggleExameDetalhes(true)"> ✅ Sim</label>
+                        <label><input type="radio" name="exame_hormonal" value="nao" onchange="toggleExameDetalhes(false)"> ❌ Não</label>
+                    </div>
+                    <div id="exame-detalhes" style="display: none; margin-top: var(--space-12);">
+                        <label class="form-label">Qual exame foi realizado?</label>
+                        <input type="text" id="qual-exame" class="form-control" placeholder="Ex: FSH, Estradiol, Perfil hormonal completo">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 2: SINTOMAS ATUAIS -->
+            <div class="secao-questionario" id="secao-2">
+                <h3 style="color: var(--color-pharmacy); border-bottom: 2px solid var(--color-pharmacy); padding-bottom: var(--space-8);">🌡️ Seção 2: Avaliação de Sintomas Atuais</h3>
+                <p style="margin-bottom: var(--space-20);">Classifique a intensidade de cada sintoma que tem sentido nos últimos 3 meses:</p>
+                
+                <div id="sintomas-container">
+                    <!-- Sintomas serão gerados via JavaScript -->
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 3: ESTILO DE VIDA -->
+            <div class="secao-questionario" id="secao-3">
+                <h3 style="color: var(--color-pharmacy); border-bottom: 2px solid var(--color-pharmacy); padding-bottom: var(--space-8);">🏃‍♀️ Seção 3: Estilo de Vida</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">3.1 Com que frequência pratica atividade física por semana?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="atividade_fisica" value="nenhuma"> 😴 Nenhuma</label>
+                        <label><input type="radio" name="atividade_fisica" value="1_2_vezes"> 🚶‍♀️ 1-2 vezes por semana</label>
+                        <label><input type="radio" name="atividade_fisica" value="3_mais_vezes"> 💪 3 ou mais vezes por semana</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">3.2 Como classifica a sua alimentação?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="alimentacao" value="equilibrada"> 🥗 Equilibrada (frutas, vegetais, proteínas)</label>
+                        <label><input type="radio" name="alimentacao" value="rica_acucar"> 🍰 Rica em açúcares e gorduras</label>
+                        <label><input type="radio" name="alimentacao" value="vegetariana"> 🌱 Vegetariana/Vegan</label>
+                        <label><input type="radio" name="alimentacao" value="outra"> 🍽️ Outra</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">3.3 Consome bebidas alcoólicas?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="alcool" value="nao"> 🚫 Não</label>
+                        <label><input type="radio" name="alcool" value="socialmente"> 🥂 Socialmente (fins de semana)</label>
+                        <label><input type="radio" name="alcool" value="diariamente"> 🍷 Diariamente</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">3.4 Fuma?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="fumador" value="nao" onchange="toggleCigarrosDetalhes(false)"> 🚭 Não</label>
+                        <label><input type="radio" name="fumador" value="sim" onchange="toggleCigarrosDetalhes(true)"> 🚬 Sim</label>
+                    </div>
+                    <div id="cigarros-detalhes" style="display: none; margin-top: var(--space-12);">
+                        <label class="form-label">Quantos cigarros por dia?</label>
+                        <input type="number" id="cigarros-dia" class="form-control" min="1" max="60" placeholder="Ex: 10">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 4: HISTÓRICO DE SAÚDE -->
+            <div class="secao-questionario" id="secao-4">
+                <h3 style="color: var(--color-pharmacy); border-bottom: 2px solid var(--color-pharmacy); padding-bottom: var(--space-8);">🏥 Seção 4: Histórico de Saúde</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">4.1 Tem ou já teve algum dos seguintes problemas de saúde? (Selecione todos os que se aplicam)</label>
+                    <div class="checkbox-group" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8); margin-top: var(--space-12);">
+                        <label><input type="checkbox" id="prob_cardiaco"> ❤️ Problemas cardíacos / tensão alta</label>
+                        <label><input type="checkbox" id="osteoporose"> 🦴 Osteoporose</label>
+                        <label><input type="checkbox" id="tiroide"> 🦋 Problemas de tiroide</label>
+                        <label><input type="checkbox" id="diabetes"> 🩺 Diabetes</label>
+                        <label><input type="checkbox" id="cancro_mama"> 🎗️ Histórico de cancro da mama</label>
+                        <label><input type="checkbox" id="cancro_familiar"> 👨‍👩‍👧‍👦 Cancro da mama/sistema reprodutor em familiares</label>
+                        <label><input type="checkbox" id="nenhuma_anterior" style="font-weight: bold;"> ✅ Nenhuma das anteriores</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">4.2 Medicação ou suplementos que toma atualmente</label>
+                    <textarea id="medicacao_atual" class="form-control" rows="3" placeholder="Ex: Vitamina D, Ómega-3, Paracetamol, etc. (Se não toma nada, escreva 'Nenhum')"></textarea>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 5: PREFERÊNCIAS DE TRATAMENTO -->
+            <div class="secao-questionario" id="secao-5">
+                <h3 style="color: var(--color-pharmacy); border-bottom: 2px solid var(--color-pharmacy); padding-bottom: var(--space-8);">🎯 Seção 5: Preferências de Tratamento</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">5.1 Que tipo de abordagem prefere?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="preferencia_tratamento" value="naturais"> 🌿 Terapias naturais (fitoterapia, suplementos)</label>
+                        <label><input type="radio" name="preferencia_tratamento" value="hormonal"> 💊 Terapia hormonal (se recomendada pelo médico)</label>
+                        <label><input type="radio" name="preferencia_tratamento" value="informacao"> 📚 Apenas informação e orientação</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">5.2 Quais são os seus principais objetivos?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="objetivos" value="alivio_sintomas"> 🎯 Alívio dos sintomas atuais</label>
+                        <label><input type="radio" name="objetivos" value="prevencao"> 🛡️ Prevenção de problemas futuros</label>
+                        <label><input type="radio" name="objetivos" value="energia_bem_estar"> ⚡ Mais energia e bem-estar geral</label>
+                        <label><input type="radio" name="objetivos" value="orientacao"> 🤝 Quero orientação profissional</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 6: INTERESSE EM TESTES -->
+            <div class="secao-questionario" id="secao-6">
+                <h3 style="color: var(--color-pharmacy); border-bottom: 2px solid var(--color-pharmacy); padding-bottom: var(--space-8);">🧪 Seção 6: Interesse em Testes Complementares</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">6.1 Gostaria de realizar algum teste de diagnóstico complementar (ex: teste hormonal, densidade óssea)?</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="interesse_teste" value="sim"> ✅ Sim, tenho interesse</label>
+                        <label><input type="radio" name="interesse_teste" value="nao"> ❌ Não</label>
+                        <label><input type="radio" name="interesse_teste" value="talvez"> 🤔 Talvez, quero saber mais</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SEÇÃO 7: PERGUNTA ABERTA -->
+            <div class="secao-questionario" id="secao-7">
+                <h3 style="color: var(--color-pharmacy); border-bottom: 2px solid var(--color-pharmacy); padding-bottom: var(--space-8);">💭 Seção 7: Observações Adicionais</h3>
+                
+                <div class="form-group">
+                    <label class="form-label">7.1 Alguma preocupação específica, sintoma adicional ou pergunta que gostaria de partilhar?</label>
+                    <textarea id="observacoes_adicionais" class="form-control" rows="4" placeholder="Descreva aqui qualquer outro sintoma, preocupação ou questão que considera importante para a sua avaliação..."></textarea>
+                </div>
             </div>
             
             <div class="navigation-buttons">
@@ -400,6 +701,23 @@
                     <div class="prof-field">
                         <label for="prof-cargo">Cargo/Função</label>
                         <input type="text" id="prof-cargo" value="Farmacêutico(a)">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Seção de Sugestões do Profissional -->
+            <div style="background: linear-gradient(135deg, #e8f4fd, #f0f8ff); padding: var(--space-24); border-radius: var(--radius-lg); margin-bottom: var(--space-24); border-left: 4px solid var(--color-secondary);">
+                <h3 style="color: var(--color-secondary); margin-bottom: var(--space-16);">📝 Sugestões e Observações do Profissional</h3>
+                
+                <div style="display: grid; gap: var(--space-16);">
+                    <div>
+                        <label style="display: block; font-weight: 500; margin-bottom: var(--space-8);">Outras Sugestões/Observações (Relatório Marcas):</label>
+                        <textarea id="sugestoes-marcas" rows="3" style="width: 100%; padding: var(--space-12); border: 1px solid var(--color-border); border-radius: var(--radius-base); resize: vertical;" placeholder="Adicione observações específicas para o relatório com marcas comerciais..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label style="display: block; font-weight: 500; margin-bottom: var(--space-8);">Sugestões de Produtos Comerciais (Relatório Ativos):</label>
+                        <textarea id="sugestoes-ativos" rows="3" style="width: 100%; padding: var(--space-12); border: 1px solid var(--color-border); border-radius: var(--radius-base); resize: vertical;" placeholder="Adicione sugestões de princípios ativos específicos..."></textarea>
                     </div>
                 </div>
             </div>
@@ -452,22 +770,45 @@
             pontuacaoMRS: 0
         };
         
-        // LISTA DE SINTOMAS
+        // LISTA DE SINTOMAS PARA SEÇÃO 2
         const sintomas = [
-            'Afrontamentos/calores',
-            'Suores noturnos',
-            'Alterações de humor/irritabilidade', 
-            'Ansiedade ou tristeza',
-            'Cansaço',
-            'Dificuldade para dormir',
-            'Secura vaginal/desconforto íntimo',
-            'Diminuição da libido',
-            'Dores articulares/musculares',
-            'Aumento de peso ou inchaço',
-            'Falta de concentração/memória'
+            '🔥 Afrontamentos/calores',
+            '💦 Suores noturnos',
+            '😤 Alterações de humor/irritabilidade',
+            '😰 Ansiedade ou tristeza',
+            '😴 Cansaço/fadiga',
+            '🌙 Dificuldade para dormir',
+            '🌹 Secura vaginal/desconforto íntimo',
+            '💔 Diminuição da libido',
+            '🦴 Dores articulares/musculares',
+            '⚖️ Aumento de peso ou inchaço',
+            '🧠 Falta de concentração/memória'
         ];
         
-        const escalas = ['Nunca', 'Ocasional', 'Frequente', 'Intenso'];
+        const escalas = [
+            { texto: 'Nunca', valor: 0, cor: '#27AE60' },
+            { texto: 'Ocasional', valor: 1, cor: '#F39C12' },
+            { texto: 'Frequente', valor: 2, cor: '#E67E22' },
+            { texto: 'Intenso', valor: 3, cor: '#E74C3C' }
+        ];
+        
+        // SISTEMA DE CONTRAINDICAÇÕES
+        const contraindications = {
+            'cancro_mama': {
+                nivel: 'alto',
+                restricoes: ['Isoflavonas', 'Terapia hormonal'],
+                alternativas: ['Magnésio', 'Melatonina', 'Ómega-3']
+            },
+            'cancro_familiar': {
+                nivel: 'moderado',
+                restricoes: ['Isoflavonas em doses altas'],
+                recomendacoes: ['Vigilância médica regular']
+            },
+            'prob_cardiaco': {
+                nivel: 'moderado',
+                cuidados: ['Monitorização da tensão arterial']
+            }
+        };
         
         // FUNÇÃO PRINCIPAL: Ir para página
         function irPara(paginaId) {
@@ -497,10 +838,11 @@
             }
         }
         
-        // FUNÇÃO: Guardar identificação
+        // FUNÇÃO: Guardar identificação completa
         function guardarIdentificacao() {
             const nome = document.getElementById('nome').value.trim();
             const idade = document.getElementById('idade').value;
+            const rgpdConsent = document.getElementById('rgpd-consent').checked;
             
             if (!nome) {
                 mostrarErro('Por favor, preencha o seu nome.');
@@ -512,18 +854,41 @@
                 return;
             }
             
+            if (!rgpdConsent) {
+                mostrarErro('Por favor, aceite o tratamento dos dados pessoais (RGPD).');
+                return;
+            }
+            
             dadosApp.utente = {
                 nome: nome,
                 idade: parseInt(idade),
+                dataNascimento: document.getElementById('data-nascimento').value,
                 telefone: document.getElementById('telefone').value.trim(),
-                email: document.getElementById('email').value.trim()
+                email: document.getElementById('email').value.trim(),
+                nif: document.getElementById('nif').value.trim(),
+                morada: document.getElementById('morada').value.trim(),
+                rgpdConsent: rgpdConsent,
+                dataConsulta: new Date().toISOString()
             };
             
-            console.log('✅ Dados do utente salvos:', dadosApp.utente);
+            console.log('✅ Dados completos do utente salvos:', dadosApp.utente);
+            mostrarSucesso('Dados guardados com sucesso!');
             irPara('questionario');
         }
         
-        // FUNÇÃO: Gerar sintomas no questionário
+        // FUNÇÃO: Toggle detalhes de exame
+        function toggleExameDetalhes(mostrar) {
+            const detalhes = document.getElementById('exame-detalhes');
+            detalhes.style.display = mostrar ? 'block' : 'none';
+        }
+        
+        // FUNÇÃO: Toggle detalhes de cigarros
+        function toggleCigarrosDetalhes(mostrar) {
+            const detalhes = document.getElementById('cigarros-detalhes');
+            detalhes.style.display = mostrar ? 'block' : 'none';
+        }
+        
+        // FUNÇÃO: Gerar sintomas no questionário da Seção 2
         function gerarSintomas() {
             const container = document.getElementById('sintomas-container');
             container.innerHTML = '';
@@ -531,13 +896,17 @@
             sintomas.forEach((sintoma, index) => {
                 const div = document.createElement('div');
                 div.className = 'symptom-group';
+                div.style.background = 'linear-gradient(135deg, #f8f9fa, #e9ecef)';
+                div.style.border = '1px solid var(--color-border)';
                 
                 div.innerHTML = `
-                    <div class="symptom-name">${sintoma}</div>
-                    <div class="scale-options" id="escala-${index}">
+                    <div class="symptom-name" style="font-weight: 600; font-size: var(--font-size-base); margin-bottom: var(--space-12);">${sintoma}</div>
+                    <div class="scale-options" id="escala-${index}" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-8);">
                         ${escalas.map((escala, escalaIndex) => `
-                            <div class="scale-option" onclick="selecionarEscala(${index}, ${escalaIndex}, this)">
-                                ${escala}
+                            <div class="scale-option" 
+                                 onclick="selecionarEscala(${index}, ${escalaIndex}, this)"
+                                 style="text-align: center; padding: var(--space-8); border: 2px solid var(--color-border); border-radius: var(--radius-base); cursor: pointer; font-size: var(--font-size-sm); transition: all 0.2s ease; background: white;">
+                                ${escala.texto}
                             </div>
                         `).join('')}
                     </div>
@@ -546,49 +915,223 @@
                 container.appendChild(div);
             });
             
+            // Configurar comportamento exclusivo das checkboxes na Seção 4
+            setupExclusiveCheckboxes();
+            
             console.log('✅ Sintomas gerados:', sintomas.length);
+        }
+        
+        // FUNÇÃO: Configurar comportamento exclusivo das checkboxes
+        function setupExclusiveCheckboxes() {
+            const nenhumaAnterior = document.getElementById('nenhuma_anterior');
+            const outrasCheckboxes = ['prob_cardiaco', 'osteoporose', 'tiroide', 'diabetes', 'cancro_mama', 'cancro_familiar'];
+            
+            if (nenhumaAnterior) {
+                nenhumaAnterior.addEventListener('change', function() {
+                    if (this.checked) {
+                        outrasCheckboxes.forEach(id => {
+                            const checkbox = document.getElementById(id);
+                            if (checkbox) checkbox.checked = false;
+                        });
+                    }
+                });
+                
+                // Quando qualquer outra checkbox é marcada, desmarcar "Nenhuma das anteriores"
+                outrasCheckboxes.forEach(id => {
+                    const checkbox = document.getElementById(id);
+                    if (checkbox) {
+                        checkbox.addEventListener('change', function() {
+                            if (this.checked && nenhumaAnterior.checked) {
+                                nenhumaAnterior.checked = false;
+                            }
+                        });
+                    }
+                });
+            }
         }
         
         // FUNÇÃO: Selecionar escala de sintoma
         function selecionarEscala(sintomaIndex, escalaIndex, elemento) {
-            console.log('📝 Sintoma selecionado:', sintomas[sintomaIndex], escalas[escalaIndex]);
+            console.log('📝 Sintoma selecionado:', sintomas[sintomaIndex], escalas[escalaIndex].texto);
             
             // Limpar seleções anteriores
             const container = document.getElementById(`escala-${sintomaIndex}`);
             container.querySelectorAll('.scale-option').forEach(opt => {
                 opt.classList.remove('selected');
+                opt.style.background = 'white';
+                opt.style.color = 'var(--color-text)';
+                opt.style.borderColor = 'var(--color-border)';
             });
             
-            // Marcar seleção atual
+            // Marcar seleção atual com cor específica
             elemento.classList.add('selected');
+            elemento.style.background = escalas[escalaIndex].cor;
+            elemento.style.color = 'white';
+            elemento.style.borderColor = escalas[escalaIndex].cor;
+            elemento.style.transform = 'translateY(-2px)';
+            elemento.style.boxShadow = 'var(--shadow-md)';
             
             // Salvar dados
             dadosApp.sintomas[sintomas[sintomaIndex]] = {
-                valor: escalaIndex,
-                escala: escalas[escalaIndex]
+                valor: escalas[escalaIndex].valor,
+                escala: escalas[escalaIndex].texto,
+                cor: escalas[escalaIndex].cor
             };
         }
         
-        // FUNÇÃO: Finalizar questionário
+        // FUNÇÃO: Finalizar questionário completo
         function finalizarQuestionario() {
-            console.log('🏁 Finalizando questionário...');
+            console.log('🏁 Finalizando questionário completo...');
             
-            // Verificar se pelo menos alguns sintomas foram avaliados
-            const sintomasAvaliados = Object.keys(dadosApp.sintomas).length;
+            // Coletar todas as respostas das 7 seções
+            const respostas = coletarTodasRespostas();
             
-            if (sintomasAvaliados === 0) {
-                mostrarErro('Por favor, avalie pelo menos um sintoma antes de continuar.');
+            // Verificar campos obrigatórios
+            const camposObrigatorios = validarCamposObrigatorios(respostas);
+            if (!camposObrigatorios.valido) {
+                mostrarErro(camposObrigatorios.mensagem);
                 return;
             }
+            
+            // Salvar respostas completas
+            dadosApp.respostas = respostas;
             
             // Calcular pontuação MRS
             dadosApp.pontuacaoMRS = Object.values(dadosApp.sintomas).reduce((total, sintoma) => {
                 return total + sintoma.valor;
             }, 0);
             
-            console.log('✅ Questionário finalizado. Pontuação MRS:', dadosApp.pontuacaoMRS);
+            // Análise de contraindicações
+            dadosApp.contraindications = analisarContraindicacoes(respostas);
             
+            console.log('✅ Questionário completo finalizado:', {
+                pontuacaoMRS: dadosApp.pontuacaoMRS,
+                sintomasAvaliados: Object.keys(dadosApp.sintomas).length,
+                contraindications: dadosApp.contraindications
+            });
+            
+            mostrarSucesso('Questionário finalizado! Gerando resultados personalizados...');
             irPara('resultados');
+        }
+        
+        // FUNÇÃO: Coletar todas as respostas das 7 seções
+        function coletarTodasRespostas() {
+            return {
+                // Seção 1: Dados Iniciais
+                diagnostico: obterRespostaRadio('diagnostico'),
+                menstruacao: obterRespostaRadio('menstruacao'),
+                exameHormonal: obterRespostaRadio('exame_hormonal'),
+                qualExame: document.getElementById('qual-exame')?.value || '',
+                
+                // Seção 2: Sintomas (já coletados em dadosApp.sintomas)
+                sintomas: dadosApp.sintomas,
+                
+                // Seção 3: Estilo de Vida
+                atividadeFisica: obterRespostaRadio('atividade_fisica'),
+                alimentacao: obterRespostaRadio('alimentacao'),
+                alcool: obterRespostaRadio('alcool'),
+                fumador: obterRespostaRadio('fumador'),
+                cigarrosDia: document.getElementById('cigarros-dia')?.value || '',
+                
+                // Seção 4: Histórico de Saúde
+                problemasSaude: obterProblemasSelecionados(),
+                medicacaoAtual: document.getElementById('medicacao_atual')?.value || '',
+                
+                // Seção 5: Preferências
+                preferenciaTratamento: obterRespostaRadio('preferencia_tratamento'),
+                objetivos: obterRespostaRadio('objetivos'),
+                
+                // Seção 6: Testes
+                interesseTeste: obterRespostaRadio('interesse_teste'),
+                
+                // Seção 7: Observações
+                observacoesAdicionais: document.getElementById('observacoes_adicionais')?.value || ''
+            };
+        }
+        
+        // FUNÇÃO: Obter resposta de radio button
+        function obterRespostaRadio(name) {
+            const radio = document.querySelector(`input[name="${name}"]:checked`);
+            return radio ? radio.value : '';
+        }
+        
+        // FUNÇÃO: Obter problemas de saúde selecionados (CORREÇÃO 2)
+        function obterProblemasSelecionados() {
+            const problemas = [];
+            const mapeamento = {
+                'prob_cardiaco': 'Problemas cardíacos / tensão alta',
+                'osteoporose': 'Osteoporose',
+                'tiroide': 'Problemas de tiroide',
+                'diabetes': 'Diabetes',
+                'cancro_mama': 'Histórico de cancro da mama',
+                'cancro_familiar': 'Cancro da mama/sistema reprodutor em familiares',
+                'nenhuma_anterior': 'Nenhuma das anteriores'
+            };
+            
+            for (const [id, texto] of Object.entries(mapeamento)) {
+                const checkbox = document.getElementById(id);
+                if (checkbox && checkbox.checked) {
+                    problemas.push(texto);
+                }
+            }
+            
+            return problemas;
+        }
+        
+        // FUNÇÃO: Validar campos obrigatórios
+        function validarCamposObrigatorios(respostas) {
+            const sintomasAvaliados = Object.keys(dadosApp.sintomas).length;
+            
+            if (sintomasAvaliados === 0) {
+                return {
+                    valido: false,
+                    mensagem: 'Por favor, avalie pelo menos um sintoma na Seção 2 antes de continuar.'
+                };
+            }
+            
+            if (!respostas.diagnostico) {
+                return {
+                    valido: false,
+                    mensagem: 'Por favor, responda se já teve diagnóstico médico de menopausa (Seção 1.1).'
+                };
+            }
+            
+            return { valido: true };
+        }
+        
+        // FUNÇÃO: Analisar contraindicações
+        function analisarContraindicacoes(respostas) {
+            const alertas = [];
+            
+            // Verificar histórico de cancro
+            if (respostas.problemasSaude.includes('Histórico de cancro da mama')) {
+                alertas.push({
+                    nivel: 'ALTO',
+                    tipo: 'contraindicacao',
+                    mensagem: 'Histórico de cancro da mama - evitar isoflavonas e terapia hormonal',
+                    restricoes: ['Isoflavonas', 'Terapia Hormonal de Substituição']
+                });
+            }
+            
+            if (respostas.problemasSaude.includes('Cancro da mama/sistema reprodutor em familiares')) {
+                alertas.push({
+                    nivel: 'MODERADO',
+                    tipo: 'cuidado',
+                    mensagem: 'Histórico familiar de cancro - cuidados especiais com fitoestrógenos',
+                    recomendacoes: ['Vigilância médica regular', 'Doses baixas de isoflavonas']
+                });
+            }
+            
+            // Verificar problemas cardiovasculares
+            if (respostas.problemasSaude.includes('Problemas cardíacos / tensão alta')) {
+                alertas.push({
+                    nivel: 'MODERADO',
+                    tipo: 'monitorização',
+                    mensagem: 'Problemas cardiovasculares - monitorizar tensão arterial'
+                });
+            }
+            
+            return alertas;
         }
         
         // FUNÇÃO: Exibir resultados
@@ -623,11 +1166,44 @@
             }
         }
         
-        // FUNÇÃO: Gerar PDF
+        // FUNÇÃO: Limpar texto para PDF (CORREÇÃO 3)
+        function limparTextoParaPDF(texto) {
+            if (!texto) return '';
+            let limpo = String(texto);
+            // Remover caracteres problemáticos
+            limpo = limpo.replace(/%/g, '');
+            limpo = limpo.replace(/Ë/g, 'E');
+            limpo = limpo.replace(/ë/g, 'e');
+            limpo = limpo.replace(/&/g, 'e');
+            limpo = limpo.replace(/[^\x00-\x7F]/g, function(char) {
+                // Substituir caracteres não-ASCII por equivalentes seguros
+                const replacements = {
+                    'á': 'a', 'à': 'a', 'ã': 'a', 'â': 'a',
+                    'é': 'e', 'ê': 'e',
+                    'í': 'i',
+                    'ó': 'o', 'ô': 'o', 'õ': 'o',
+                    'ú': 'u',
+                    'ç': 'c',
+                    'Á': 'A', 'À': 'A', 'Ã': 'A', 'Â': 'A',
+                    'É': 'E', 'Ê': 'E',
+                    'Í': 'I',
+                    'Ó': 'O', 'Ô': 'O', 'Õ': 'O',
+                    'Ú': 'U',
+                    'Ç': 'C'
+                };
+                return replacements[char] || char;
+            });
+            return limpo;
+        }
+        
+        // FUNÇÃO: Gerar PDF Premium com 3 tipos
         function gerarPDF(tipo) {
-            console.log('📄 Gerando PDF:', tipo);
+            console.log('📄 Gerando PDF premium:', tipo);
             
-            const profNome = document.getElementById('prof-nome').value.trim();
+            const profNome = limparTextoParaPDF(document.getElementById('prof-nome').value.trim());
+            const profCedula = limparTextoParaPDF(document.getElementById('prof-cedula').value.trim());
+            const profCargo = limparTextoParaPDF(document.getElementById('prof-cargo').value.trim());
+            
             if (!profNome) {
                 mostrarErro('Por favor, preencha o nome do profissional responsável.');
                 return;
@@ -642,89 +1218,347 @@
                 const { jsPDF } = window.jspdf;
                 const pdf = new jsPDF('p', 'mm', 'a4');
                 
-                // Cabeçalho
-                pdf.setFillColor(30, 58, 95);
-                pdf.rect(0, 0, 210, 35, 'F');
+                // Cabeçalho Premium
+                pdf.setFillColor(0, 107, 71); // Verde farmácia
+                pdf.rect(0, 0, 210, 40, 'F');
                 
+                // Logo e título
                 pdf.setTextColor(255, 255, 255);
-                pdf.setFontSize(18);
+                pdf.setFontSize(20);
                 pdf.setFont('helvetica', 'bold');
-                pdf.text('FARMACIA DA LIGA', 105, 15, { align: 'center' });
+                pdf.text('FARMACIA DA LIGA', 105, 16, { align: 'center' });
                 
                 pdf.setFontSize(12);
-                pdf.text('Liga das A.S.M. de Vila Nova de Gaia', 105, 22, { align: 'center' });
-                pdf.text('Protocolo de Suplementacao - Menopausa', 105, 29, { align: 'center' });
+                pdf.text('Liga das A.S.M. de Vila Nova de Gaia', 105, 24, { align: 'center' });
+                pdf.text('Consulta Especializada em Menopausa', 105, 32, { align: 'center' });
                 
-                // Dados do utente
-                let y = 50;
+                // Código único do protocolo
+                const codigoUnico = `MEN-${Date.now().toString().slice(-6)}`;
+                pdf.setFontSize(10);
+                pdf.text(`Protocolo: ${codigoUnico}`, 180, 38, { align: 'center' });
+                
+                // Dados do utente limpos
+                let y = 55;
                 pdf.setTextColor(0, 0, 0);
-                pdf.setFontSize(14);
+                pdf.setFontSize(16);
                 pdf.setFont('helvetica', 'bold');
                 
-                if (tipo === 'respostas') {
-                    pdf.text('QUESTIONARIO DE RESPOSTAS', 20, y);
-                } else if (tipo === 'marcas') {
-                    pdf.text('PROTOCOLO COM MARCAS ESPECIFICAS', 20, y);
-                } else {
-                    pdf.text('PROTOCOLO PRINCIPIOS ATIVOS', 20, y);
-                }
+                const titulosPDF = {
+                    'respostas': 'RELATORIO COMPLETO - QUESTIONARIO DE RESPOSTAS',
+                    'marcas': 'PROTOCOLO DE SUPLEMENTACAO - MARCAS COMERCIAIS',
+                    'ativos': 'PROTOCOLO DE SUPLEMENTACAO - PRINCIPIOS ATIVOS'
+                };
                 
-                y += 15;
+                pdf.text(titulosPDF[tipo] || 'PROTOCOLO DE SUPLEMENTACAO', 20, y);
+                y += 12;
                 
+                // Informações do utente
                 pdf.setFontSize(11);
                 pdf.setFont('helvetica', 'normal');
-                pdf.text(`Nome: ${dadosApp.utente.nome}`, 20, y); y += 6;
+                pdf.text(`Nome: ${limparTextoParaPDF(dadosApp.utente.nome)}`, 20, y); y += 6;
                 pdf.text(`Idade: ${dadosApp.utente.idade} anos`, 20, y); y += 6;
-                pdf.text(`Data: ${new Date().toLocaleDateString('pt-PT')}`, 20, y); y += 6;
-                pdf.text(`Profissional: ${profNome}`, 20, y); y += 15;
+                pdf.text(`Data da Consulta: ${new Date().toLocaleDateString('pt-PT')}`, 20, y); y += 6;
+                pdf.text(`Profissional: ${profNome}`, 20, y);
+                if (profCedula) pdf.text(`Cedula: ${profCedula}`, 120, y);
+                y += 6;
+                if (profCargo) { pdf.text(`Cargo: ${profCargo}`, 20, y); y += 6; }
+                y += 8;
                 
+                // Conteúdo específico por tipo
                 if (tipo === 'respostas') {
-                    // Adicionar respostas do questionário
-                    pdf.setFont('helvetica', 'bold');
-                    pdf.text('SINTOMAS AVALIADOS:', 20, y); y += 8;
-                    
-                    pdf.setFont('helvetica', 'normal');
-                    Object.entries(dadosApp.sintomas).forEach(([sintoma, dados]) => {
-                        if (y > 270) {
-                            pdf.addPage();
-                            y = 20;
-                        }
-                        pdf.text(`\u2022 ${sintoma}: ${dados.escala.toUpperCase()}`, 20, y);
-                        y += 5;
-                    });
-                    
-                    y += 10;
-                    const interpretacao = interpretarMRS(dadosApp.pontuacaoMRS);
-                    pdf.setFont('helvetica', 'bold');
-                    pdf.text(`PONTUACAO MRS: ${dadosApp.pontuacaoMRS} pontos - ${interpretacao.texto}`, 20, y);
+                    y = gerarConteudoRespostas(pdf, y);
                 } else if (tipo === 'marcas') {
-                    pdf.text('RECOMENDACOES BASEADAS NOS SINTOMAS:', 20, y); y += 10;
-                    pdf.text('\u2022 Produtos especificos serao recomendados baseados na avaliacao', 20, y); y += 5;
-                    pdf.text('\u2022 Seguir sempre as instrucoes do fabricante', 20, y); y += 5;
-                    pdf.text('\u2022 Reavaliar apos 3 meses de uso', 20, y);
-                } else {
-                    pdf.text('PRINCIPIOS ATIVOS RECOMENDADOS:', 20, y); y += 10;
-                    pdf.text('\u2022 Isoflavonas para afrontamentos', 20, y); y += 5;
-                    pdf.text('\u2022 Magnesio para ansiedade e irritabilidade', 20, y); y += 5;
-                    pdf.text('\u2022 Melatonina para dificuldades de sono', 20, y); y += 5;
-                    pdf.text('\u2022 Omega-3 para secura vaginal', 20, y);
+                    y = gerarConteudoMarcas(pdf, y);
+                } else if (tipo === 'ativos') {
+                    y = gerarConteudoAtivos(pdf, y);
                 }
                 
-                // Rodapé
+                // Seção de sugestões do profissional
+                y = adicionarSugestoesProfissional(pdf, y, tipo);
+                
+                // Seção de assinatura
+                y = adicionarSecaoAssinatura(pdf, y);
+                
+                // Rodapé premium
                 pdf.setFontSize(8);
                 pdf.setTextColor(100, 100, 100);
-                pdf.text('Farmacia da Liga | Rua Marques Sa da Bandeira, 344 | 4400-217 Vila Nova de Gaia | Tel: 223 771 010', 105, 285, { align: 'center' });
+                pdf.text('Farmacia da Liga - Liga das A.S.M. de Vila Nova de Gaia', 105, 280, { align: 'center' });
+                pdf.text('Rua Marques Sa da Bandeira, 344 | 4400-217 Vila Nova de Gaia | Tel: 223 771 010', 105, 285, { align: 'center' });
+                pdf.text('Email: geral@farmacialiga.pt | www.farmacialiga.pt', 105, 290, { align: 'center' });
                 
                 // Salvar PDF
-                const nomeArquivo = `${tipo}_${dadosApp.utente.nome.replace(/\s+/g, '_')}_${new Date().toISOString().slice(0, 10)}.pdf`;
+                const nomeUtenteLimpo = limparTextoParaPDF(dadosApp.utente.nome).replace(/\s+/g, '_');
+                const nomeArquivo = `${tipo.toUpperCase()}_${nomeUtenteLimpo}_${new Date().toISOString().slice(0, 10)}.pdf`;
                 pdf.save(nomeArquivo);
                 
-                mostrarSucesso(`PDF "${tipo}" gerado com sucesso!`);
+                mostrarSucesso(`PDF "${tipo.toUpperCase()}" gerado com sucesso!`);
                 
             } catch (error) {
                 console.error('❌ Erro ao gerar PDF:', error);
                 mostrarErro('Erro ao gerar PDF: ' + error.message);
             }
+        }
+        
+        // FUNÇÃO: Gerar conteúdo do PDF de respostas
+        function gerarConteudoRespostas(pdf, y) {
+            pdf.setFont('helvetica', 'bold');
+            pdf.setFontSize(12);
+            
+            // Seção 1: Dados Iniciais
+            pdf.text('SECAO 1 - DADOS INICIAIS:', 20, y); y += 8;
+            pdf.setFont('helvetica', 'normal');
+            pdf.setFontSize(10);
+            
+            if (dadosApp.respostas) {
+                pdf.text(`Diagnostico medico: ${limparTextoParaPDF(dadosApp.respostas.diagnostico || 'Nao informado')}`, 20, y); y += 5;
+                pdf.text(`Menstruacao: ${limparTextoParaPDF(dadosApp.respostas.menstruacao || 'Nao informado')}`, 20, y); y += 5;
+                pdf.text(`Exame hormonal: ${limparTextoParaPDF(dadosApp.respostas.exameHormonal || 'Nao informado')}`, 20, y); y += 5;
+            }
+            y += 5;
+            
+            // Seção 2: Sintomas
+            pdf.setFont('helvetica', 'bold');
+            pdf.setFontSize(12);
+            pdf.text('SECAO 2 - SINTOMAS AVALIADOS:', 20, y); y += 8;
+            
+            pdf.setFont('helvetica', 'normal');
+            pdf.setFontSize(10);
+            Object.entries(dadosApp.sintomas).forEach(([sintoma, dados]) => {
+                if (y > 250) {
+                    pdf.addPage();
+                    y = 20;
+                }
+                const sintomaLimpo = limparTextoParaPDF(sintoma).replace(/[🔥💦😤😰😴🌙🌹💔🦴⚖️🧠]/g, '');
+                pdf.text(`• ${sintomaLimpo}: ${limparTextoParaPDF(dados.escala.toUpperCase())}`, 20, y);
+                y += 5;
+            });
+            
+            y += 5;
+            const interpretacao = interpretarMRS(dadosApp.pontuacaoMRS);
+            pdf.setFont('helvetica', 'bold');
+            pdf.text(`PONTUACAO MRS: ${dadosApp.pontuacaoMRS} pontos - ${limparTextoParaPDF(interpretacao.texto)}`, 20, y);
+            y += 10;
+            
+            // Outras seções se disponíveis
+            if (dadosApp.respostas) {
+                if (dadosApp.respostas.problemasSaude && dadosApp.respostas.problemasSaude.length > 0) {
+                    pdf.setFont('helvetica', 'bold');
+                    pdf.text('SECAO 4 - HISTORICO DE SAUDE:', 20, y); y += 8;
+                    pdf.setFont('helvetica', 'normal');
+                    
+                    dadosApp.respostas.problemasSaude.forEach(problema => {
+                        if (y > 250) { pdf.addPage(); y = 20; }
+                        pdf.text(`• ${limparTextoParaPDF(problema)}`, 20, y);
+                        y += 5;
+                    });
+                    y += 5;
+                }
+            }
+            
+            return y;
+        }
+        
+        // FUNÇÃO: Gerar conteúdo do PDF de marcas
+        function gerarConteudoMarcas(pdf, y) {
+            pdf.setFont('helvetica', 'bold');
+            pdf.setFontSize(12);
+            pdf.text('RECOMENDACOES COM MARCAS COMERCIAIS:', 20, y); y += 10;
+            
+            pdf.setFont('helvetica', 'normal');
+            pdf.setFontSize(10);
+            
+            // Recomendações baseadas nos sintomas mais intensos
+            const sintomasIntensidade = Object.entries(dadosApp.sintomas)
+                .filter(([_, dados]) => dados.valor >= 2)
+                .sort((a, b) => b[1].valor - a[1].valor);
+            
+            if (sintomasIntensidade.length > 0) {
+                pdf.text('PRODUTOS RECOMENDADOS BASEADOS NOS SINTOMAS:', 20, y); y += 8;
+                
+                sintomasIntensidade.forEach(([sintoma, dados]) => {
+                    if (y > 250) { pdf.addPage(); y = 20; }
+                    const sintomaLimpo = limparTextoParaPDF(sintoma).replace(/[🔥💦😤😰😴🌙🌹💔🦴⚖️🧠]/g, '');
+                    pdf.text(`• Para ${sintomaLimpo}:`, 20, y); y += 5;
+                    
+                    // Sugestões específicas por sintoma
+                    const sugestoes = obterSugestoesPorSintoma(sintoma);
+                    sugestoes.forEach(sugestao => {
+                        if (y > 250) { pdf.addPage(); y = 20; }
+                        pdf.text(`  - ${limparTextoParaPDF(sugestao)}`, 25, y); y += 4;
+                    });
+                    y += 3;
+                });
+            }
+            
+            // Instruções gerais
+            y += 5;
+            pdf.setFont('helvetica', 'bold');
+            pdf.text('INSTRUCOES GERAIS:', 20, y); y += 8;
+            pdf.setFont('helvetica', 'normal');
+            pdf.text('• Seguir sempre as instrucoes do fabricante', 20, y); y += 5;
+            pdf.text('• Tomar preferencialmente com as refeicoes', 20, y); y += 5;
+            pdf.text('• Reavaliar eficacia apos 3 meses de uso', 20, y); y += 5;
+            pdf.text('• Consultar profissional em caso de efeitos adversos', 20, y); y += 10;
+            
+            return y;
+        }
+        
+        // FUNÇÃO: Gerar conteúdo do PDF de ativos
+        function gerarConteudoAtivos(pdf, y) {
+            pdf.setFont('helvetica', 'bold');
+            pdf.setFontSize(12);
+            pdf.text('PROTOCOLO DE PRINCIPIOS ATIVOS:', 20, y); y += 10;
+            
+            pdf.setFont('helvetica', 'normal');
+            pdf.setFontSize(10);
+            
+            // Análise dos sintomas e recomendações de ativos
+            const recomendacoes = gerarRecomendacoesAtivos();
+            
+            recomendacoes.forEach(recomendacao => {
+                if (y > 250) { pdf.addPage(); y = 20; }
+                
+                pdf.setFont('helvetica', 'bold');
+                pdf.text(`${limparTextoParaPDF(recomendacao.ativo)}:`, 20, y); y += 6;
+                
+                pdf.setFont('helvetica', 'normal');
+                pdf.text(`Indicacao: ${limparTextoParaPDF(recomendacao.indicacao)}`, 25, y); y += 5;
+                pdf.text(`Dosagem: ${limparTextoParaPDF(recomendacao.dosagem)}`, 25, y); y += 5;
+                pdf.text(`Duracao: ${limparTextoParaPDF(recomendacao.duracao)}`, 25, y); y += 5;
+                y += 3;
+            });
+            
+            return y;
+        }
+        
+        // FUNÇÃO: Adicionar sugestões do profissional
+        function adicionarSugestoesProfissional(pdf, y, tipo) {
+            const sugestoesMarcas = limparTextoParaPDF(document.getElementById('sugestoes-marcas')?.value || '');
+            const sugestoesAtivos = limparTextoParaPDF(document.getElementById('sugestoes-ativos')?.value || '');
+            
+            if (tipo === 'marcas' && sugestoesMarcas) {
+                if (y > 230) { pdf.addPage(); y = 20; }
+                pdf.setFont('helvetica', 'bold');
+                pdf.text('OBSERVACOES DO PROFISSIONAL:', 20, y); y += 8;
+                pdf.setFont('helvetica', 'normal');
+                
+                const linhas = pdf.splitTextToSize(sugestoesMarcas, 170);
+                linhas.forEach(linha => {
+                    if (y > 250) { pdf.addPage(); y = 20; }
+                    pdf.text(linha, 20, y); y += 5;
+                });
+                y += 5;
+            }
+            
+            if (tipo === 'ativos' && sugestoesAtivos) {
+                if (y > 230) { pdf.addPage(); y = 20; }
+                pdf.setFont('helvetica', 'bold');
+                pdf.text('SUGESTOES DE PRODUTOS:', 20, y); y += 8;
+                pdf.setFont('helvetica', 'normal');
+                
+                const linhas = pdf.splitTextToSize(sugestoesAtivos, 170);
+                linhas.forEach(linha => {
+                    if (y > 250) { pdf.addPage(); y = 20; }
+                    pdf.text(linha, 20, y); y += 5;
+                });
+                y += 5;
+            }
+            
+            return y;
+        }
+        
+        // FUNÇÃO: Adicionar seção de assinatura
+        function adicionarSecaoAssinatura(pdf, y) {
+            if (y > 200) { pdf.addPage(); y = 20; }
+            
+            y += 10;
+            pdf.setFont('helvetica', 'bold');
+            pdf.text('ASSINATURAS E VALIDACAO:', 20, y); y += 15;
+            
+            pdf.setFont('helvetica', 'normal');
+            pdf.text('Profissional Responsavel:', 20, y);
+            pdf.text('Data:', 120, y); y += 15;
+            
+            pdf.line(20, y, 90, y); // Linha para assinatura profissional
+            pdf.line(120, y-15, 170, y-15); // Linha para data
+            
+            y += 5;
+            pdf.setFontSize(9);
+            pdf.text('(Assinatura e Carimbo)', 20, y);
+            
+            return y;
+        }
+        
+        // FUNÇÃO: Obter sugestões por sintoma
+        function obterSugestoesPorSintoma(sintoma) {
+            const mapeamento = {
+                'Afrontamentos/calores': ['Isoflavonas 40-80mg', 'Vitamina E 400 UI', 'Cohosh Negro'],
+                'Suores noturnos': ['Salvia officinalis', 'Magnolia bark extract', 'Melatonina'],
+                'Alterações de humor/irritabilidade': ['Magnesio 400mg', 'Complexo B', 'Rhodiola rosea'],
+                'Ansiedade ou tristeza': ['L-teanina', '5-HTP', 'Valeriana'],
+                'Cansaço': ['Coenzima Q10', 'Ferro quelado', 'Vitaminas do complexo B'],
+                'Dificuldade para dormir': ['Melatonina 1-3mg', 'Valeriana 300mg', 'Passiflora'],
+                'Secura vaginal/desconforto íntimo': ['Omega-3 EPA/DHA', 'Vitamina E topica', 'Acido hialuronico'],
+                'Diminuição da libido': ['Maca peruana', 'Tribulus terrestris', 'Zinco'],
+                'Dores articulares/musculares': ['Glucosamina + Condroitina', 'Curcuma', 'Omega-3'],
+                'Aumento de peso ou inchaço': ['Chromium picolinate', 'Green tea extract', 'Dandelion extract'],
+                'Falta de concentração/memória': ['Ginkgo biloba', 'Fosfatidilserina', 'Bacopa monnieri']
+            };
+            
+            // Remover emojis da chave para busca
+            const sintomaLimpo = sintoma.replace(/[🔥💦😤😰😴🌙🌹💔🦴⚖️🧠]/g, '').trim();
+            return mapeamento[sintomaLimpo] || ['Consulta com especialista recomendada'];
+        }
+        
+        // FUNÇÃO: Gerar recomendações de ativos
+        function gerarRecomendacoesAtivos() {
+            const recomendacoes = [];
+            
+            // Análise baseada nos sintomas mais intensos
+            Object.entries(dadosApp.sintomas).forEach(([sintoma, dados]) => {
+                if (dados.valor >= 2) { // Frequente ou Intenso
+                    const sintomaLimpo = sintoma.replace(/[🔥💦😤😰😴🌙🌹💔🦴⚖️🧠]/g, '').trim();
+                    
+                    switch(sintomaLimpo) {
+                        case 'Afrontamentos/calores':
+                            recomendacoes.push({
+                                ativo: 'Isoflavonas de Soja',
+                                indicacao: 'Reducao de afrontamentos e regulacao hormonal',
+                                dosagem: '40-80mg por dia',
+                                duracao: '3-6 meses'
+                            });
+                            break;
+                        case 'Ansiedade ou tristeza':
+                            recomendacoes.push({
+                                ativo: 'Magnesio Bisglicinato',
+                                indicacao: 'Reducao de ansiedade e melhoria do humor',
+                                dosagem: '400mg ao jantar',
+                                duracao: 'Uso continuo'
+                            });
+                            break;
+                        case 'Dificuldade para dormir':
+                            recomendacoes.push({
+                                ativo: 'Melatonina',
+                                indicacao: 'Regulacao do ciclo do sono',
+                                dosagem: '1-3mg, 30min antes de deitar',
+                                duracao: '2-3 meses'
+                            });
+                            break;
+                    }
+                }
+            });
+            
+            // Adicionar recomendações básicas se não houver específicas
+            if (recomendacoes.length === 0) {
+                recomendacoes.push({
+                    ativo: 'Multivitaminico para Menopausa',
+                    indicacao: 'Suporte nutricional geral',
+                    dosagem: 'Conforme rotulo do produto',
+                    duracao: 'Uso continuo'
+                });
+            }
+            
+            return recomendacoes;
         }
         
         // FUNÇÃO: Nova consulta
@@ -790,20 +1624,58 @@
             }
         }
         
-        // INICIALIZAÇÃO
+        // INICIALIZAÇÃO COMPLETA
         document.addEventListener('DOMContentLoaded', function() {
-            console.log('🚀 Aplicacao carregada e pronta!');
-            console.log('✅ Botao "Iniciar Consulta" deve funcionar agora!');
+            console.log('🚀 Farmácia da Liga - Sistema Menopausa v8 COMPLETO carregado!');
+            console.log('✅ Todas as 7 seções do questionário ativas!');
+            console.log('✅ Sistema de contraindicações ativo!');
+            console.log('✅ 3 tipos de PDF implementados!');
             
             // Verificar jsPDF
             setTimeout(() => {
                 if (typeof window.jspdf !== 'undefined') {
-                    console.log('✅ jsPDF carregado com sucesso!');
+                    console.log('✅ jsPDF carregado - Sistema de PDFs operacional!');
                 } else {
-                    console.warn('⚠️ jsPDF ainda nao carregou. PDFs podem nao funcionar.');
+                    console.warn('⚠️ jsPDF ainda não carregou. Aguardando...');
+                    setTimeout(() => {
+                        if (typeof window.jspdf !== 'undefined') {
+                            console.log('✅ jsPDF carregado com sucesso (segunda tentativa)!');
+                        } else {
+                            console.error('❌ Problema com carregamento do jsPDF. PDFs podem não funcionar.');
+                        }
+                    }, 2000);
                 }
-            }, 1000);
+            }, 500);
+            
+            // Configurar comportamento de formulários
+            setupFormBehavior();
+            
+            console.log('🎯 SISTEMA COMPLETO - VERSÃO 8 RESTAURADA!');
         });
+        
+        // FUNÇÃO: Configurar comportamento de formulários
+        function setupFormBehavior() {
+            // Configurar mudança automática de idade baseada na data de nascimento
+            const dataNascimento = document.getElementById('data-nascimento');
+            const inputIdade = document.getElementById('idade');
+            
+            if (dataNascimento && inputIdade) {
+                dataNascimento.addEventListener('change', function() {
+                    if (this.value) {
+                        const nascimento = new Date(this.value);
+                        const hoje = new Date();
+                        const idade = hoje.getFullYear() - nascimento.getFullYear();
+                        const m = hoje.getMonth() - nascimento.getMonth();
+                        
+                        if (m < 0 || (m === 0 && hoje.getDate() < nascimento.getDate())) {
+                            inputIdade.value = idade - 1;
+                        } else {
+                            inputIdade.value = idade;
+                        }
+                    }
+                });
+            }
+        }
         
         console.log('📋 Sistema Farmacia da Liga v2.0 SIMPLIFICADO carregado!');
         console.log('🎯 FOCO: Funcionalidade basica garantida!');
