@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Menopausa - Farmácia da Liga</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        /* DESIGN SYSTEM */
+        :root {
+            --color-white: rgba(255, 255, 255, 1);
+            --color-background: #F8FAFC;
+            --color-surface: #FFFFFF;
+            --color-text: #2C3E50;
+            --color-text-secondary: #7F8C8D;
+            --color-primary: #1E3A5F;
+            --color-primary-hover: #2C5282;
+            --color-success: #27AE60;
+            --color-danger: #E74C3C;
+            --color-warning: #F39C12;
+            --color-border: #E1E8ED;
+            --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-size-base: 14px;
+            --font-size-lg: 16px;
+            --font-size-xl: 18px;
+            --font-size-2xl: 20px;
+            --font-size-3xl: 24px;
+            --space-8: 8px;
+            --space-12: 12px;
+            --space-16: 16px;
+            --space-20: 20px;
+            --space-24: 24px;
+            --space-32: 32px;
+            --radius-base: 8px;
+            --radius-lg: 12px;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family-base);
+            background: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: var(--space-24);
+        }
+        
+        .page {
+            display: none;
+            background: var(--color-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-32);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .header {
+            text-align: center;
+            background: linear-gradient(135deg, var(--color-primary), #2C5282);
+            color: white;
+            padding: var(--space-32);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-32);
+        }
+        
+        .header h1 {
+            margin: 0 0 var(--space-8) 0;
+            font-size: var(--font-size-3xl);
+            font-weight: 600;
+        }
+        
+        .header h2 {
+            margin: 0;
+            font-size: var(--font-size-lg);
+            font-weight: 400;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: var(--space-12) var(--space-24);
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        .btn:hover {
+            background: var(--color-primary-hover);
+            transform: translateY(-1px);
+        }
+        
+        .btn--lg {
+            padding: var(--space-16) var(--space-32);
+            font-size: var(--font-size-lg);
+        }
+        
+        .btn--outline {
+            background: transparent;
+            border: 2px solid var(--color-border);
+            color: var(--color-text);
+        }
+        
+        .btn--outline:hover {
+            background: #f8f9fa;
+        }
+        
+        .form-group {
+            margin-bottom: var(--space-20);
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: var(--space-8);
+            font-weight: 500;
+            color: var(--color-text);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: var(--space-12);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-base);
+            font-size: var(--font-size-base);
+            transition: border-color 0.2s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: var(--space-32);
+            gap: var(--space-16);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            margin-bottom: var(--space-24);
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--color-primary);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        
+        .symptom-group {
+            background: #f8f9fa;
+            padding: var(--space-16);
+            border-radius: var(--radius-base);
+            margin-bottom: var(--space-16);
+        }
+        
+        .symptom-name {
+            font-weight: 500;
+            margin-bottom: var(--space-8);
+            color: var(--color-text);
+        }
+        
+        .scale-options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-8);
+        }
+        
+        .scale-option {
+            text-align: center;
+            padding: var(--space-8);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-base);
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s ease;
+        }
+        
+        .scale-option:hover {
+            background: #e9ecef;
+        }
+        
+        .scale-option.selected {
+            background: var(--color-primary);
+            color: white;
+            border-color: var(--color-primary);
+        }
+        
+        .results-summary {
+            background: #e8f4fd;
+            padding: var(--space-24);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-32);
+        }
+        
+        .documents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-24);
+        }
+        
+        .document-card {
+            background: var(--color-surface);
+            padding: var(--space-24);
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--color-border);
+            text-align: center;
+        }
+        
+        .document-icon {
+            font-size: 48px;
+            margin-bottom: var(--space-16);
+        }
+        
+        .prof-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: var(--space-24);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-24);
+        }
+        
+        .prof-fields {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-16);
+        }
+        
+        .prof-field label {
+            color: white;
+            font-weight: 500;
+        }
+        
+        .prof-field input {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+        }
+        
+        .success-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--color-success);
+            color: white;
+            padding: var(--space-16) var(--space-24);
+            border-radius: var(--radius-base);
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .error-message {
+            color: var(--color-danger);
+            background: #fdf2f2;
+            padding: var(--space-12);
+            border-radius: var(--radius-base);
+            border: 1px solid var(--color-danger);
+            margin-bottom: var(--space-16);
+        }
+        
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: var(--space-16); }
+            .navigation-buttons { flex-direction: column; }
+            .scale-options { grid-template-columns: repeat(2, 1fr); }
+            .documents-grid { grid-template-columns: 1fr; }
+            .prof-fields { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- PÁGINA 1: BOAS-VINDAS -->
+    <div id="welcome-page" class="page active">
+        <div class="container">
+            <div class="header">
+                <h1>FARMÁCIA DA LIGA</h1>
+                <h2>Liga das A.S.M. de Vila Nova de Gaia</h2>
+            </div>
+            
+            <div style="text-align: center;">
+                <h2>Consulta de Menopausa - Aconselhamento Personalizado</h2>
+                
+                <p style="font-size: var(--font-size-lg); margin: var(--space-32) 0;">Esta ferramenta foi desenvolvida para ajudar a identificar os seus sintomas relacionados com a menopausa e fornecer recomendações personalizadas de suplementação.</p>
+                
+                <div style="background: #fdf2f2; border: 2px solid var(--color-danger); border-radius: var(--radius-lg); padding: var(--space-24); margin: var(--space-32) 0; text-align: left;">
+                    <h3 style="color: var(--color-danger); margin-bottom: var(--space-12);">⚠️ Aviso Importante</h3>
+                    <p style="margin: 0;">Esta ferramenta fornece aconselhamento nutricional que pode precisar de avaliação médica em casos mais sérios. Consulte sempre um profissional de saúde antes de iniciar qualquer suplementação.</p>
+                </div>
+                
+                <button class="btn btn--lg" onclick="irPara('identificacao')">Iniciar Consulta</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PÁGINA 2: IDENTIFICAÇÃO -->
+    <div id="identificacao-page" class="page">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress" style="width: 20%;"></div>
+            </div>
+            
+            <h2>Identificação do Utente</h2>
+            
+            <div class="form-group">
+                <label class="form-label" for="nome">Nome Completo *</label>
+                <input type="text" id="nome" class="form-control" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="idade">Idade *</label>
+                <input type="number" id="idade" class="form-control" min="35" max="80" required>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="telefone">Telefone</label>
+                <input type="tel" id="telefone" class="form-control">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+                <input type="email" id="email" class="form-control">
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="btn btn--outline" onclick="irPara('welcome')">Voltar</button>
+                <button class="btn" onclick="guardarIdentificacao()">Continuar</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PÁGINA 3: QUESTIONÁRIO -->
+    <div id="questionario-page" class="page">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress" id="barra-progresso" style="width: 50%;"></div>
+            </div>
+            
+            <h2>Avaliação de Sintomas</h2>
+            <p>Classifique a intensidade de cada sintoma nos últimos meses:</p>
+            
+            <div id="sintomas-container">
+                <!-- Sintomas serão gerados via JavaScript -->
+            </div>
+            
+            <div class="navigation-buttons">
+                <button class="btn btn--outline" onclick="irPara('identificacao')">Voltar</button>
+                <button class="btn" onclick="finalizarQuestionario()">Finalizar</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PÁGINA 4: RESULTADOS -->
+    <div id="resultados-page" class="page">
+        <div class="container">
+            <h2>Resultados da Consulta</h2>
+            
+            <!-- Seção Profissional -->
+            <div class="prof-section">
+                <h3>👨‍⚕️ Identificação do Profissional Responsável</h3>
+                <div class="prof-fields">
+                    <div class="prof-field">
+                        <label for="prof-nome">Nome do Profissional *</label>
+                        <input type="text" id="prof-nome" placeholder="Ex: Dr.ª Maria Silva" required>
+                    </div>
+                    <div class="prof-field">
+                        <label for="prof-cedula">Cédula Profissional</label>
+                        <input type="text" id="prof-cedula" placeholder="Ex: OF-12345">
+                    </div>
+                    <div class="prof-field">
+                        <label for="prof-cargo">Cargo/Função</label>
+                        <input type="text" id="prof-cargo" value="Farmacêutico(a)">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Resumo dos Resultados -->
+            <div class="results-summary">
+                <h3>📊 Resumo da Avaliação</h3>
+                <div id="resumo-conteudo">
+                    <!-- Conteúdo será gerado via JavaScript -->
+                </div>
+            </div>
+            
+            <!-- Documentos Disponíveis -->
+            <h3>📋 Documentos Disponíveis</h3>
+            <div class="documents-grid">
+                <div class="document-card">
+                    <div class="document-icon">📋</div>
+                    <h4>Respostas do Questionário</h4>
+                    <p>Registro completo de todas as respostas fornecidas</p>
+                    <button class="btn" onclick="gerarPDF('respostas')">📄 Gerar PDF</button>
+                </div>
+                
+                <div class="document-card">
+                    <div class="document-icon">💊</div>
+                    <h4>Protocolo com Marcas</h4>
+                    <p>Recomendações com produtos específicos</p>
+                    <button class="btn" onclick="gerarPDF('marcas')">📄 Gerar PDF</button>
+                </div>
+                
+                <div class="document-card">
+                    <div class="document-icon">🧬</div>
+                    <h4>Protocolo Princípios Ativos</h4>
+                    <p>Recomendações por ingredientes ativos</p>
+                    <button class="btn" onclick="gerarPDF('ativos')">📄 Gerar PDF</button>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: var(--space-32);">
+                <button class="btn btn--outline" onclick="novaConsulta()">Nova Consulta</button>
+                <button class="btn" onclick="irPara('welcome')">Voltar ao Início</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ESTADO GLOBAL SIMPLIFICADO
+        let dadosApp = {
+            utente: {},
+            sintomas: {},
+            pontuacaoMRS: 0
+        };
+        
+        // LISTA DE SINTOMAS
+        const sintomas = [
+            'Afrontamentos/calores',
+            'Suores noturnos',
+            'Alterações de humor/irritabilidade', 
+            'Ansiedade ou tristeza',
+            'Cansaço',
+            'Dificuldade para dormir',
+            'Secura vaginal/desconforto íntimo',
+            'Diminuição da libido',
+            'Dores articulares/musculares',
+            'Aumento de peso ou inchaço',
+            'Falta de concentração/memória'
+        ];
+        
+        const escalas = ['Nunca', 'Ocasional', 'Frequente', 'Intenso'];
+        
+        // FUNÇÃO PRINCIPAL: Ir para página
+        function irPara(paginaId) {
+            console.log('📄 Indo para página:', paginaId);
+            
+            // Esconder todas as páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Mostrar página solicitada
+            const pagina = document.getElementById(paginaId + '-page');
+            if (pagina) {
+                pagina.classList.add('active');
+                window.scrollTo(0, 0);
+                console.log('✅ Página exibida:', paginaId);
+                
+                // Ações específicas
+                if (paginaId === 'questionario') {
+                    gerarSintomas();
+                } else if (paginaId === 'resultados') {
+                    exibirResultados();
+                }
+            } else {
+                console.error('❌ Página não encontrada:', paginaId + '-page');
+                alert('Erro: Página não encontrada');
+            }
+        }
+        
+        // FUNÇÃO: Guardar identificação
+        function guardarIdentificacao() {
+            const nome = document.getElementById('nome').value.trim();
+            const idade = document.getElementById('idade').value;
+            
+            if (!nome) {
+                mostrarErro('Por favor, preencha o seu nome.');
+                return;
+            }
+            
+            if (!idade || idade < 35 || idade > 80) {
+                mostrarErro('Por favor, preencha uma idade válida (35-80 anos).');
+                return;
+            }
+            
+            dadosApp.utente = {
+                nome: nome,
+                idade: parseInt(idade),
+                telefone: document.getElementById('telefone').value.trim(),
+                email: document.getElementById('email').value.trim()
+            };
+            
+            console.log('✅ Dados do utente salvos:', dadosApp.utente);
+            irPara('questionario');
+        }
+        
+        // FUNÇÃO: Gerar sintomas no questionário
+        function gerarSintomas() {
+            const container = document.getElementById('sintomas-container');
+            container.innerHTML = '';
+            
+            sintomas.forEach((sintoma, index) => {
+                const div = document.createElement('div');
+                div.className = 'symptom-group';
+                
+                div.innerHTML = `
+                    <div class="symptom-name">${sintoma}</div>
+                    <div class="scale-options" id="escala-${index}">
+                        ${escalas.map((escala, escalaIndex) => `
+                            <div class="scale-option" onclick="selecionarEscala(${index}, ${escalaIndex}, this)">
+                                ${escala}
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                container.appendChild(div);
+            });
+            
+            console.log('✅ Sintomas gerados:', sintomas.length);
+        }
+        
+        // FUNÇÃO: Selecionar escala de sintoma
+        function selecionarEscala(sintomaIndex, escalaIndex, elemento) {
+            console.log('📝 Sintoma selecionado:', sintomas[sintomaIndex], escalas[escalaIndex]);
+            
+            // Limpar seleções anteriores
+            const container = document.getElementById(`escala-${sintomaIndex}`);
+            container.querySelectorAll('.scale-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Marcar seleção atual
+            elemento.classList.add('selected');
+            
+            // Salvar dados
+            dadosApp.sintomas[sintomas[sintomaIndex]] = {
+                valor: escalaIndex,
+                escala: escalas[escalaIndex]
+            };
+        }
+        
+        // FUNÇÃO: Finalizar questionário
+        function finalizarQuestionario() {
+            console.log('🏁 Finalizando questionário...');
+            
+            // Verificar se pelo menos alguns sintomas foram avaliados
+            const sintomasAvaliados = Object.keys(dadosApp.sintomas).length;
+            
+            if (sintomasAvaliados === 0) {
+                mostrarErro('Por favor, avalie pelo menos um sintoma antes de continuar.');
+                return;
+            }
+            
+            // Calcular pontuação MRS
+            dadosApp.pontuacaoMRS = Object.values(dadosApp.sintomas).reduce((total, sintoma) => {
+                return total + sintoma.valor;
+            }, 0);
+            
+            console.log('✅ Questionário finalizado. Pontuação MRS:', dadosApp.pontuacaoMRS);
+            
+            irPara('resultados');
+        }
+        
+        // FUNÇÃO: Exibir resultados
+        function exibirResultados() {
+            const resumo = document.getElementById('resumo-conteudo');
+            const interpretacao = interpretarMRS(dadosApp.pontuacaoMRS);
+            
+            resumo.innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-16);">
+                    <div>
+                        <strong>Nome:</strong> ${dadosApp.utente.nome}<br>
+                        <strong>Idade:</strong> ${dadosApp.utente.idade} anos<br>
+                        <strong>Data:</strong> ${new Date().toLocaleDateString('pt-PT')}
+                    </div>
+                    <div>
+                        <strong>Sintomas Avaliados:</strong> ${Object.keys(dadosApp.sintomas).length}<br>
+                        <strong>Pontuação MRS:</strong> ${dadosApp.pontuacaoMRS} pontos<br>
+                        <strong>Classificação:</strong> <span style="color: ${interpretacao.cor};">${interpretacao.texto}</span>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // FUNÇÃO: Interpretar pontuação MRS
+        function interpretarMRS(pontuacao) {
+            if (pontuacao <= 8) {
+                return { texto: 'Sintomas Ligeiros', cor: '#27AE60' };
+            } else if (pontuacao <= 16) {
+                return { texto: 'Sintomas Moderados', cor: '#F39C12' };
+            } else {
+                return { texto: 'Sintomas Severos', cor: '#E74C3C' };
+            }
+        }
+        
+        // FUNÇÃO: Gerar PDF
+        function gerarPDF(tipo) {
+            console.log('📄 Gerando PDF:', tipo);
+            
+            const profNome = document.getElementById('prof-nome').value.trim();
+            if (!profNome) {
+                mostrarErro('Por favor, preencha o nome do profissional responsável.');
+                return;
+            }
+            
+            if (typeof window.jspdf === 'undefined') {
+                mostrarErro('Sistema PDF não disponível. Aguarde o carregamento completo da página.');
+                return;
+            }
+            
+            try {
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF('p', 'mm', 'a4');
+                
+                // Cabeçalho
+                pdf.setFillColor(30, 58, 95);
+                pdf.rect(0, 0, 210, 35, 'F');
+                
+                pdf.setTextColor(255, 255, 255);
+                pdf.setFontSize(18);
+                pdf.setFont('helvetica', 'bold');
+                pdf.text('FARMACIA DA LIGA', 105, 15, { align: 'center' });
+                
+                pdf.setFontSize(12);
+                pdf.text('Liga das A.S.M. de Vila Nova de Gaia', 105, 22, { align: 'center' });
+                pdf.text('Protocolo de Suplementacao - Menopausa', 105, 29, { align: 'center' });
+                
+                // Dados do utente
+                let y = 50;
+                pdf.setTextColor(0, 0, 0);
+                pdf.setFontSize(14);
+                pdf.setFont('helvetica', 'bold');
+                
+                if (tipo === 'respostas') {
+                    pdf.text('QUESTIONARIO DE RESPOSTAS', 20, y);
+                } else if (tipo === 'marcas') {
+                    pdf.text('PROTOCOLO COM MARCAS ESPECIFICAS', 20, y);
+                } else {
+                    pdf.text('PROTOCOLO PRINCIPIOS ATIVOS', 20, y);
+                }
+                
+                y += 15;
+                
+                pdf.setFontSize(11);
+                pdf.setFont('helvetica', 'normal');
+                pdf.text(`Nome: ${dadosApp.utente.nome}`, 20, y); y += 6;
+                pdf.text(`Idade: ${dadosApp.utente.idade} anos`, 20, y); y += 6;
+                pdf.text(`Data: ${new Date().toLocaleDateString('pt-PT')}`, 20, y); y += 6;
+                pdf.text(`Profissional: ${profNome}`, 20, y); y += 15;
+                
+                if (tipo === 'respostas') {
+                    // Adicionar respostas do questionário
+                    pdf.setFont('helvetica', 'bold');
+                    pdf.text('SINTOMAS AVALIADOS:', 20, y); y += 8;
+                    
+                    pdf.setFont('helvetica', 'normal');
+                    Object.entries(dadosApp.sintomas).forEach(([sintoma, dados]) => {
+                        if (y > 270) {
+                            pdf.addPage();
+                            y = 20;
+                        }
+                        pdf.text(`\u2022 ${sintoma}: ${dados.escala.toUpperCase()}`, 20, y);
+                        y += 5;
+                    });
+                    
+                    y += 10;
+                    const interpretacao = interpretarMRS(dadosApp.pontuacaoMRS);
+                    pdf.setFont('helvetica', 'bold');
+                    pdf.text(`PONTUACAO MRS: ${dadosApp.pontuacaoMRS} pontos - ${interpretacao.texto}`, 20, y);
+                } else if (tipo === 'marcas') {
+                    pdf.text('RECOMENDACOES BASEADAS NOS SINTOMAS:', 20, y); y += 10;
+                    pdf.text('\u2022 Produtos especificos serao recomendados baseados na avaliacao', 20, y); y += 5;
+                    pdf.text('\u2022 Seguir sempre as instrucoes do fabricante', 20, y); y += 5;
+                    pdf.text('\u2022 Reavaliar apos 3 meses de uso', 20, y);
+                } else {
+                    pdf.text('PRINCIPIOS ATIVOS RECOMENDADOS:', 20, y); y += 10;
+                    pdf.text('\u2022 Isoflavonas para afrontamentos', 20, y); y += 5;
+                    pdf.text('\u2022 Magnesio para ansiedade e irritabilidade', 20, y); y += 5;
+                    pdf.text('\u2022 Melatonina para dificuldades de sono', 20, y); y += 5;
+                    pdf.text('\u2022 Omega-3 para secura vaginal', 20, y);
+                }
+                
+                // Rodapé
+                pdf.setFontSize(8);
+                pdf.setTextColor(100, 100, 100);
+                pdf.text('Farmacia da Liga | Rua Marques Sa da Bandeira, 344 | 4400-217 Vila Nova de Gaia | Tel: 223 771 010', 105, 285, { align: 'center' });
+                
+                // Salvar PDF
+                const nomeArquivo = `${tipo}_${dadosApp.utente.nome.replace(/\s+/g, '_')}_${new Date().toISOString().slice(0, 10)}.pdf`;
+                pdf.save(nomeArquivo);
+                
+                mostrarSucesso(`PDF "${tipo}" gerado com sucesso!`);
+                
+            } catch (error) {
+                console.error('❌ Erro ao gerar PDF:', error);
+                mostrarErro('Erro ao gerar PDF: ' + error.message);
+            }
+        }
+        
+        // FUNÇÃO: Nova consulta
+        function novaConsulta() {
+            if (confirm('Deseja iniciar uma nova consulta? Todos os dados atuais ser\u00e3o perdidos.')) {
+                dadosApp = { utente: {}, sintomas: {}, pontuacaoMRS: 0 };
+                
+                // Limpar formulários
+                document.querySelectorAll('input').forEach(input => {
+                    input.value = '';
+                });
+                
+                // Limpar seleções
+                document.querySelectorAll('.scale-option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                irPara('welcome');
+                mostrarSucesso('Nova consulta iniciada!');
+            }
+        }
+        
+        // FUNÇÕES AUXILIARES
+        function mostrarSucesso(mensagem) {
+            console.log('✅', mensagem);
+            
+            // Remover mensagens anteriores
+            document.querySelectorAll('.success-message, .error-message').forEach(msg => {
+                msg.remove();
+            });
+            
+            const div = document.createElement('div');
+            div.className = 'success-message';
+            div.textContent = '✅ ' + mensagem;
+            document.body.appendChild(div);
+            
+            setTimeout(() => {
+                div.remove();
+            }, 4000);
+        }
+        
+        function mostrarErro(mensagem) {
+            console.error('❌', mensagem);
+            
+            // Remover mensagens anteriores
+            document.querySelectorAll('.success-message, .error-message').forEach(msg => {
+                msg.remove();
+            });
+            
+            const div = document.createElement('div');
+            div.className = 'error-message';
+            div.textContent = '❌ ' + mensagem;
+            
+            const container = document.querySelector('.page.active .container');
+            if (container) {
+                container.insertBefore(div, container.firstChild);
+                
+                setTimeout(() => {
+                    div.remove();
+                }, 5000);
+            } else {
+                alert(mensagem);
+            }
+        }
+        
+        // INICIALIZAÇÃO
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Aplicacao carregada e pronta!');
+            console.log('✅ Botao "Iniciar Consulta" deve funcionar agora!');
+            
+            // Verificar jsPDF
+            setTimeout(() => {
+                if (typeof window.jspdf !== 'undefined') {
+                    console.log('✅ jsPDF carregado com sucesso!');
+                } else {
+                    console.warn('⚠️ jsPDF ainda nao carregou. PDFs podem nao funcionar.');
+                }
+            }, 1000);
+        });
+        
+        console.log('📋 Sistema Farmacia da Liga v2.0 SIMPLIFICADO carregado!');
+        console.log('🎯 FOCO: Funcionalidade basica garantida!');
+    </script>
+</body>
+</html>
